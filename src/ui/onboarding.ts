@@ -79,7 +79,9 @@ export class OnboardingModal extends Modal {
 			new Setting(contentEl).addButton((b) =>
 				b.setButtonText(t.ob.test).onClick(() => {
 					b.setDisabled(true);
-					void this.soundTest(mic, sys, result).finally(() => b.setDisabled(false).setButtonText(t.ob.testAgain));
+					void this.soundTest(mic, sys, result).finally(() => {
+						b.setDisabled(false).setButtonText(t.ob.testAgain);
+					});
 				}),
 			);
 		}
